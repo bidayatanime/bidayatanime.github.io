@@ -454,16 +454,104 @@
   }
 
   function viewStudio(){
+    var cfg = state.analytics || {};
+    var ar = state.lang==="ar";
     app.innerHTML = '<div class="wrap"><div class="studio-wrap">'+
       "<h1>"+esc(t("studio_h1"))+"</h1><p>"+esc(t("studio_intro"))+"</p>"+
-      '<div class="studio-box"><h3>'+esc(state.lang==="ar"?"الحقول التي تملأها لكل حلقة":"Fields you fill for each episode")+"</h3><ol>"+
-      (state.lang==="ar"
+      '<div class="studio-tabs"><a class="on" href="#/studio">'+esc(ar?"نظرة عامة":"Overview")+'</a><a href="#/studio/analytics">'+esc(ar?"التحليلات":"Analytics")+'</a></div>'+
+      '<div class="studio-box"><h3>'+esc(ar?"إضافة حلقة":"Add an episode")+"</h3><p>"+esc(ar
+        ? "الاستوديو يعمل على app.pagescms.org بحساب bidayatanime@gmail.com. كل حفظ هناك يُحدّث الموقع تلقائيًا."
+        : "The studio runs on app.pagescms.org under bidayatanime@gmail.com. Every save there updates this site by itself.")+"</p>"+
+        '<p><a class="btn btn-primary" href="https://app.pagescms.org/github/bidayatanime/bidayatanime.github.io/main" target="_blank" rel="noopener">'+esc(ar?"افتح الاستوديو":"Open the studio")+"</a></p></div>"+
+      '<div class="studio-box"><h3>'+esc(ar?"الحقول التي تملأها لكل حلقة":"Fields you fill for each episode")+"</h3><ol>"+
+      (ar
         ? "<li>العنوان بالعربية والعنوان بالإنجليزية</li><li>الوصف بالعربية والإنجليزية</li><li>صورة الغلاف</li><li>معرّف فيديو يوتيوب لكل قناة</li><li>السلسلة والمدة وتاريخ النشر</li><li>هل تظهر كحلقة جديدة؟ وهل تظهر في الواجهة الرئيسية؟</li>"
         : "<li>Arabic title and English title</li><li>Arabic and English description</li><li>Cover image</li><li>YouTube video id for each channel</li><li>Series, duration, publish date</li><li>Mark as new? Feature on the home page?</li>")+
-      "</ol></div>"+
-      '<div class="studio-box"><h3>'+esc(state.lang==="ar"?"قيد التجهيز":"Not live yet")+"</h3><p>"+esc(state.lang==="ar"
-        ? "تسجيل الدخول للاستوديو سيُفتح على حساب bidayatanime@gmail.com بعد ربط الموقع بمستودعه على GitHub."
-        : "Studio sign-in opens on bidayatanime@gmail.com once the site is connected to its GitHub repository.")+"</p></div></div></div>";
+      "</ol></div></div></div>";
+  }
+
+  /* ---------- analytics ---------- */
+  function analyticsCards(cfg){
+    var ar = state.lang==="ar";
+    var yt = cfg.youtube||{}, ga = cfg.ga4||{};
+    var ytReady = yt.apiKey && yt.channelId, gaReady = ga.propertyId && ga.clientId;
+    function card(title, body, ready, hint){
+      return '<div class="an-card"><div class="an-head"><h3>'+esc(title)+'</h3><span class="an-dot '+(ready?"on":"")+'"></span></div>'+body+
+        (!ready ? '<p class="an-hint">'+esc(hint)+'</p>' : "")+'</div>';
+    }
+    var ytBody = ytReady ? '<div class="an-nums" id="ytNums"><span>—</span></div><div id="ytTable" class="an-table"></div>'
+      : '<div class="an-nums"><span>—</span><span>—</span><span>—</span></div>';
+    var gaBody = gaReady ? '<div class="an-nums" id="gaNums"><span>—</span><span>—</span><span>—</span></div><div id="gaSources" class="an-table"></div>'
+      : '<div class="an-nums"><span>—</span><span>—</span><span>—</span></div>';
+    var rtBody = gaReady ? '<div class="an-big" id="gaRealtime">—</div>' : '<div class="an-big">—</div>';
+    return '<div class="an-grid">'+
+      card(ar?"القناة على يوتيوب":"YouTube channel", ytBody, !!ytReady, ar?"يحتاج مفتاح YouTube Data API ومعرّف القناة":"Needs a YouTube Data API key and the channel id")+
+      card(ar?"زيارات الموقع":"Site traffic", gaBody, !!gaReady, ar?"يحتاج خاصية GA4 ومعرّف عميل OAuth":"Needs a GA4 property and an OAuth client id")+
+      card(ar?"على الموقع الآن":"On the site right now", rtBody, !!gaReady, ar?"نفس إعداد GA4":"Same GA4 setup")+
+      "</div>";
+  }
+
+  function ytLoad(cfg){
+    var yt = cfg.youtube||{};
+    if(!yt.apiKey || !yt.channelId) return;
+    var K = encodeURIComponent(yt.apiKey), C = encodeURIComponent(yt.channelId);
+    fetch("https://www.googleapis.com/youtube/v3/channels?part=statistics&id="+C+"&key="+K).then(function(r){ return r.json(); }).then(function(d){
+      var s = d.items && d.items[0] && d.items[0].statistics; if(!s) return;
+      var box = document.getElementById("ytNums"); if(!box) return;
+      box.innerHTML = '<span><b>'+Number(s.subscriberCount||0).toLocaleString("en-US")+"</b>"+(state.lang==="ar"?" مشترك":" subscribers")+"</span>"+
+        '<span><b>'+Number(s.viewCount||0).toLocaleString("en-US")+"</b>"+(state.lang==="ar"?" مشاهدة":" views")+"</span>"+
+        '<span><b>'+Number(s.videoCount||0).toLocaleString("en-US")+"</b>"+(state.lang==="ar"?" فيديو":" videos")+"</span>";
+    }).catch(function(){});
+    fetch("https://www.googleapis.com/youtube/v3/search?part=snippet&channelId="+C+"&order=date&maxResults=10&type=video&key="+K)
+      .then(function(r){ return r.json(); }).then(function(d){
+        var ids = (d.items||[]).map(function(i){ return i.id && i.id.videoId; }).filter(Boolean);
+        if(!ids.length) return;
+        return fetch("https://www.googleapis.com/youtube/v3/videos?part=snippet,statistics&id="+ids.join(",")+"&key="+K).then(function(r){ return r.json(); }).then(function(v){
+          var rows = (v.items||[]).map(function(it){
+            var st = it.statistics||{};
+            return "<tr><td>"+esc(it.snippet.title)+"</td><td>"+Number(st.viewCount||0).toLocaleString("en-US")+"</td><td>"+Number(st.likeCount||0).toLocaleString("en-US")+"</td><td>"+Number(st.commentCount||0).toLocaleString("en-US")+"</td></tr>";
+          }).join("");
+          var box = document.getElementById("ytTable"); if(!box) return;
+          box.innerHTML = "<table><thead><tr><th>"+(state.lang==="ar"?"الحلقة":"Episode")+"</th><th>"+(state.lang==="ar"?"مشاهدات":"Views")+"</th><th>"+(state.lang==="ar"?"إعجابات":"Likes")+"</th><th>"+(state.lang==="ar"?"تعليقات":"Comments")+"</th></tr></thead><tbody>"+rows+"</tbody></table>";
+        });
+      }).catch(function(){});
+  }
+
+  function gaLoad(cfg){
+    var ga = cfg.ga4||{};
+    if(!ga.propertyId || !ga.clientId) return;
+    function run(token){
+      var h = {Authorization:"Bearer "+token,"Content-Type":"application/json"};
+      fetch("https://analyticsdata.googleapis.com/v1beta/properties/"+encodeURIComponent(ga.propertyId)+":runRealtimeReport",{method:"POST",headers:h,body:JSON.stringify({metrics:[{name:"activeUsers"}]})})
+        .then(function(r){ return r.json(); }).then(function(d){
+          var el = document.getElementById("gaRealtime"); if(!el) return;
+          el.textContent = Number((d.rows&&d.rows[0]&&d.rows[0].metricValues[0].value)||0).toLocaleString("en-US");
+        }).catch(function(){});
+      fetch("https://analyticsdata.googleapis.com/v1beta/properties/"+encodeURIComponent(ga.propertyId)+":runReport",{method:"POST",headers:h,body:JSON.stringify({dateRanges:[{startDate:"28daysAgo",endDate:"today"}],metrics:[{name:"activeUsers"},{name:"screenPageViews"}],dimensions:[{name:"sessionDefaultChannelGroup"}]})})
+        .then(function(r){ return r.json(); }).then(function(d){
+          var rows = (d.rows||[]).map(function(r){ return "<tr><td>"+esc(r.dimensionValues[0].value)+"</td><td>"+Number(r.metricValues[0].value).toLocaleString("en-US")+"</td><td>"+Number(r.metricValues[1].value).toLocaleString("en-US")+"</td></tr>"; }).join("");
+          var box = document.getElementById("gaSources"); if(box) box.innerHTML = "<table><thead><tr><th>"+(state.lang==="ar"?"المصدر":"Source")+"</th><th>"+(state.lang==="ar"?"زوار":"Users")+"</th><th>"+(state.lang==="ar"?"مشاهدات":"Views")+"</th></tr></thead><tbody>"+rows+"</tbody></table>";
+          var nums = document.getElementById("gaNums");
+          if(nums && d.rows){ var u=0,v=0; d.rows.forEach(function(r){ u+=Number(r.metricValues[0].value); v+=Number(r.metricValues[1].value); });
+            nums.innerHTML = '<span><b>'+u.toLocaleString("en-US")+"</b>"+(state.lang==="ar"?" زائر (28 يوم)":" users (28 days)")+"</span><span><b>"+v.toLocaleString("en-US")+"</b>"+(state.lang==="ar"?" مشاهدة صفحة":" page views")+"</span>"; }
+        }).catch(function(){});
+    }
+    if(window.google && google.accounts && google.accounts.oauth2){
+      var c = google.accounts.oauth2.initTokenClient({client_id:ga.clientId,scope:"https://www.googleapis.com/auth/analytics.readonly",callback:function(resp){ if(resp && resp.access_token) run(resp.access_token); }});
+      c.requestAccessToken();
+    }
+  }
+
+  function viewAnalytics(){
+    var cfg = state.analytics || {};
+    var ar = state.lang==="ar";
+    app.innerHTML = '<div class="wrap"><div class="studio-wrap">'+
+      "<h1>"+esc(ar?"تحليلات الاستوديو":"Studio analytics")+"</h1>"+
+      "<p>"+esc(ar?"أرقام القناة والموقع في مكان واحد.":"Channel and site numbers in one place.")+"</p>"+
+      '<div class="studio-tabs"><a href="#/studio">'+esc(ar?"نظرة عامة":"Overview")+'</a><a class="on" href="#/studio/analytics">'+esc(ar?"التحليلات":"Analytics")+"</a></div>"+
+      analyticsCards(cfg)+"</div></div>";
+    if(cfg.youtube && cfg.youtube.apiKey) ytLoad(cfg);
+    if(cfg.ga4 && cfg.ga4.clientId) gaLoad(cfg);
   }
 
   function viewNotFound(){
@@ -498,6 +586,7 @@
     else if(p.indexOf("/newsletter")===0) viewNewsletter();
     else if(p.indexOf("/terms")===0) viewLegal("terms");
     else if(p.indexOf("/privacy")===0) viewLegal("privacy");
+    else if(p.indexOf("/studio/analytics")===0) viewAnalytics();
     else if(p.indexOf("/studio")===0) viewStudio();
     else viewNotFound();
     setActiveNav(p);
@@ -586,6 +675,7 @@
 
   function boot(data){
     state.site = data.site;
+    state.analytics = data.analytics || {};
     state.eps = (data.episodes && data.episodes.episodes) || [];
     wireChrome();
     applyLang(store("ba-lang") || (state.site && state.site.default_language) || "ar");
@@ -597,8 +687,9 @@
   else {
     Promise.all([
       fetch("data/site.json").then(function(r){ return r.json(); }),
-      fetch("data/episodes.json").then(function(r){ return r.json(); })
-    ]).then(function(res){ boot({site:res[0], episodes:res[1]}); })
+      fetch("data/episodes.json").then(function(r){ return r.json(); }),
+      fetch("data/analytics.json").then(function(r){ return r.ok ? r.json() : {}; }).catch(function(){ return {}; })
+    ]).then(function(res){ boot({site:res[0], episodes:res[1], analytics:res[2]}); })
     .catch(function(err){
       app.innerHTML = '<div class="wrap page-head"><h1>Bidayat Anime</h1><p>Could not load site data ('+esc(err.message)+"). Serve the folder over HTTP, or open the standalone preview file.</p></div>";
     });

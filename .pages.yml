@@ -135,3 +135,22 @@ content:
           - { name: amounts, label: Suggested amounts, type: number, list: true }
           - { name: provider, label: Payment provider, type: string }
       - { name: demo, label: Show the sample-data banner, type: boolean }
+
+  - name: analytics
+    label: Analytics connections
+    type: file
+    path: data/analytics.json
+    fields:
+      - name: youtube
+        label: YouTube Data API
+        type: object
+        fields:
+          - { name: apiKey, label: API key (restricted to the site domain), type: string }
+          - { name: channelId, label: Channel id (starts with UC), type: string }
+      - name: ga4
+        label: Google Analytics 4
+        type: object
+        fields:
+          - { name: propertyId, label: GA4 property id (numbers only), type: string }
+          - { name: clientId, label: OAuth client id, type: string }
+          - { name: measurementId, label: Measurement id (G-...), type: string }

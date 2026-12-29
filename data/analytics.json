@@ -1,0 +1,11 @@
+{
+  "youtube": {
+    "apiKey": "",
+    "channelId": ""
+  },
+  "ga4": {
+    "propertyId": "",
+    "clientId": "",
+    "measurementId": ""
+  }
+}
