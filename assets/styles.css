@@ -445,3 +445,24 @@ html[lang="ar"] .card-title,html[lang="ar"] .tcard-title{line-height:1.5;font-we
 .main-nav a,.lang-btn,.btn-pill,.btn,.btn-round{font-weight:500}
 html[lang="ar"] .main-nav a,html[lang="ar"] .btn,html[lang="ar"] .btn-pill{font-weight:600}
 .quran,.verse{font-family:var(--font-quran)}
+
+/* ---------- account menu (reference structure) ---------- */
+.avatar-menu{width:336px;padding:12px;border-radius:16px}
+.am-top{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:999px;padding:6px 8px 6px 14px}
+html[dir="rtl"] .am-top{padding:6px 14px 6px 8px}
+.am-mail{font-size:.82rem;color:var(--text-soft);direction:ltr;unicode-bidi:plaintext}
+.am-avatar{width:34px;height:34px;border-radius:50%;overflow:hidden;flex:0 0 auto;display:block;background:var(--surface-2)}
+.am-avatar img{width:100%;height:100%;display:block;object-fit:cover}
+.am-manage{display:block;font-size:.8rem;color:var(--muted);padding:10px 4px 12px;text-align:center}
+.am-manage:hover{color:var(--text)}
+.am-plan{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+.am-plan-text{display:flex;flex-direction:column;gap:3px;min-width:0}
+.am-plan-text strong{font-size:.88rem;color:var(--text);font-weight:700}
+.am-plan-text span{font-size:.72rem;color:var(--muted);line-height:1.35}
+.am-plan-btn{border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:7px 14px;font-size:.78rem;font-weight:600;white-space:nowrap;transition:background .15s,color .15s}
+.am-plan-btn:hover{background:var(--accent);color:#161208}
+.am-list{display:flex;flex-direction:column}
+.am-list a{display:block;padding:10px 6px;border-radius:8px;font-size:.88rem;color:var(--text-soft)}
+.am-list a:hover{background:rgba(255,255,255,.07);color:var(--text)}
+.am-signout{display:block;margin-top:8px;padding:12px 6px 6px;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+.am-signout:hover{color:var(--text)}

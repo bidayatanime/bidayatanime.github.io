@@ -6,6 +6,8 @@
     ar: {
       brand:"بدايات أنمي", skip:"تخطَّ إلى المحتوى",
       nav_home:"الرئيسية", nav_episodes:"الحلقات", nav_new:"جديد", nav_support:"ادعمنا", nav_about:"عن القناة",
+      menu_manage:"إدارة الملفات الشخصية", menu_plan:"خطتي", menu_plan_free:"مجانية", menu_plan_sub:"كل الحلقات بلا إعلانات", menu_premium:"احصل على Premium",
+      menu_mine:"بدايات أنمي الخاص بي", menu_contrib:"مساهماتي", menu_partners:"الشركاء", menu_settings:"الإعدادات", menu_help:"المساعدة", menu_signout:"تسجيل الخروج من بدايات أنمي",
       studio:"الاستوديو", search:"بحث", youtube:"يوتيوب", account:"الحساب",
       watch:"شاهد الحلقة", more:"تفاصيل الحلقة", mylist_add:"أضف إلى قائمتي", mylist:"قائمتي",
       new_badge:"حلقة جديدة", see_all:"شاهد الكل",
@@ -40,6 +42,8 @@
     en: {
       brand:"Bidayat Anime", skip:"Skip to content",
       nav_home:"Home", nav_episodes:"Episodes", nav_new:"New", nav_support:"Support us", nav_about:"About",
+      menu_manage:"Manage profiles", menu_plan:"My plan", menu_plan_free:"Free", menu_plan_sub:"Everything, ad-free", menu_premium:"Get Premium",
+      menu_mine:"My Bidayat Anime", menu_contrib:"My contributions", menu_partners:"Partners", menu_settings:"Settings", menu_help:"Help", menu_signout:"Sign out of Bidayat Anime",
       studio:"Studio", search:"Search", youtube:"YouTube", account:"Account",
       watch:"Watch episode", more:"Episode details", mylist_add:"Add to my list", mylist:"My list",
       new_badge:"New episode", see_all:"See all",
