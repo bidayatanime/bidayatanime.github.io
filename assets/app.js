@@ -134,22 +134,64 @@
   /* ---------- components ---------- */
   function cardHTML(ep){
     var badge = ep.is_new ? '<span class="card-badge">'+esc(t("new_badge"))+"</span>" : "";
-    return '<a class="card" href="#/episode/'+esc(ep.slug)+'">'+
+    return '<a class="card" data-slug="'+esc(ep.slug)+'" data-yt="'+esc(ytId(ep))+'" href="#/episode/'+esc(ep.slug)+'">'+
       '<div class="card-poster"><img src="'+esc(poster(ep))+'" alt="'+esc(txt(ep,"title"))+'" loading="lazy">'+badge+
       '<span class="card-dur">'+esc(ep.duration||"")+'</span>'+
-      '<span class="card-play"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor"/></svg></span>'+addBtnHTML(ep,"card-add")+'</div>'+
+      '<span class="card-play"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor"/></svg></span>'+addBtnHTML(ep,"card-add")+hoverPanelHTML(ep)+'</div>'+
       '<h3 class="card-title">'+esc(txt(ep,"title"))+"</h3>"+
       '<span class="card-sub">'+esc(txt(ep,"series"))+"</span></a>";
   }
 
   function tcardHTML(ep, showSub){
     var badge = ep.is_new ? '<span class="card-badge">'+esc(t("new_badge"))+"</span>" : "";
-    return '<a class="tcard" href="#/episode/'+esc(ep.slug)+'">'+
+    return '<a class="tcard" data-slug="'+esc(ep.slug)+'" data-yt="'+esc(ytId(ep))+'" href="#/episode/'+esc(ep.slug)+'">'+
       '<div class="tcard-thumb"><img src="'+esc(thumb(ep))+'" alt="'+esc(txt(ep,"title"))+'" loading="lazy">'+badge+
-      '<span class="tcard-dur">'+esc(ep.duration||"")+'</span>'+addBtnHTML(ep,"card-add tcard-add")+'</div>'+
+      '<span class="tcard-dur">'+esc(ep.duration||"")+'</span>'+addBtnHTML(ep,"card-add tcard-add")+hoverPanelHTML(ep)+'</div>'+
       '<div class="tcard-cat">'+esc(txt(ep,"series"))+"</div>"+
       '<div class="tcard-title">'+esc(txt(ep,"title"))+"</div>"+
       (showSub!==false ? '<div class="tcard-sub">'+esc(ep.duration||"")+'</div>' : "")+"</a>";
+  }
+
+  function hoverPanelHTML(ep){
+    return '<div class="card-hover">'+
+      '<div class="ch-title">'+esc(txt(ep,"title"))+'</div>'+
+      '<div class="ch-meta">'+esc(txt(ep,"series"))+(ep.duration?' · '+esc(ep.duration):"")+'</div>'+
+      '<div class="ch-actions">'+addBtnHTML(ep,"ch-add")+
+        '<span class="ch-play">'+esc(t("watch"))+'<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor"/></svg></span>'+
+      '</div></div>';
+  }
+
+  var hoverTimer=null;
+  function previewOn(card){
+    var id = card.getAttribute("data-yt"); if(!id) return;
+    var box = card.querySelector(".card-poster, .tcard-thumb"); if(!box) return;
+    if(box.querySelector("iframe.yt-preview")) return;
+    var f=document.createElement("iframe");
+    f.className="yt-preview";
+    f.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(id)+"?autoplay=1&mute=1&controls=0&modestbranding=1&playsinline=1&rel=0&loop=1&playlist="+encodeURIComponent(id);
+    f.setAttribute("allow","autoplay; encrypted-media");
+    f.setAttribute("tabindex","-1");
+    f.setAttribute("aria-hidden","true");
+    f.setAttribute("frameborder","0");
+    box.appendChild(f);
+  }
+  function previewOff(card){
+    var f = card.querySelector("iframe.yt-preview"); if(f) f.parentNode.removeChild(f);
+  }
+  function wireHoverPreview(){
+    if(window.matchMedia && !window.matchMedia("(hover:hover)").matches) return;
+    document.addEventListener("mouseover", function(ev){
+      var card = ev.target.closest ? ev.target.closest(".card, .tcard") : null;
+      if(!card || card.contains(ev.relatedTarget)) return;
+      clearTimeout(hoverTimer);
+      hoverTimer = setTimeout(function(){ previewOn(card); }, 450);
+    });
+    document.addEventListener("mouseout", function(ev){
+      var card = ev.target.closest ? ev.target.closest(".card, .tcard") : null;
+      if(!card || card.contains(ev.relatedTarget)) return;
+      clearTimeout(hoverTimer);
+      previewOff(card);
+    });
   }
 
   function rowHTML(title, eps, seeAllHref){
@@ -683,6 +725,7 @@
     state.eps = (data.episodes && data.episodes.episodes) || [];
     wireChrome();
     applyLang(store("ba-lang") || (state.site && state.site.default_language) || "ar");
+    wireHoverPreview();
     window.addEventListener("hashchange", function(){ route(); watchMini(); });
     route(); watchMini();
   }
