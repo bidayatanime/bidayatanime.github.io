@@ -53,3 +53,6 @@
   .st-grid2,.st-grid3{grid-template-columns:1fr}
   .st-table th:nth-child(3),.st-table td:nth-child(3),.st-table th:nth-child(4),.st-table td:nth-child(4){display:none}
 }
+
+.st-soon{text-align:center}
+.st-soon .st-btn{margin-top:6px}
