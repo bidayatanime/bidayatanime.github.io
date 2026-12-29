@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>استوديو بدايات أنمي</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b1813">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter+Tight:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/studio.css">
+</head>
+<body class="studio-body">
+<header class="st-header">
+  <a class="brand" href="index.html"><img class="brand-mark" src="assets/logo.svg" alt="" width="30" height="30"><span class="brand-name">بدايات أنمي</span></a>
+  <span class="st-title">الاستوديو</span>
+  <div class="st-header-right">
+    <a class="st-ghost" href="index.html">الموقع</a>
+    <span class="st-mail" id="stMail" hidden></span>
+    <button class="st-ghost" type="button" id="stOut" hidden>تسجيل الخروج</button>
+  </div>
+</header>
+
+<main id="stApp">
+  <section class="st-login" id="stLogin" hidden>
+    <form class="st-card" id="stLoginForm">
+      <h1>تسجيل الدخول</h1>
+      <p class="st-sub">ادخل بحساب العمل لإدارة الحلقات وإعدادات الموقع.</p>
+      <label class="st-field"><span>البريد الإلكتروني</span><input type="email" id="stEmail" autocomplete="username" required></label>
+      <label class="st-field"><span>كلمة المرور</span><input type="password" id="stPass" autocomplete="current-password" required></label>
+      <button class="st-btn st-btn-primary" type="submit" id="stLoginBtn">دخول</button>
+      <p class="st-err" id="stLoginErr" hidden></p>
+    </form>
+  </section>
+
+  <section class="st-setup" id="stSetup" hidden>
+    <div class="st-card">
+      <h1>الاستوديو غير موصول بعد</h1>
+      <p class="st-sub">افتح <code>assets/supabase-config.js</code> وضع فيه رابط المشروع والمفتاح العام (anon key) من Supabase، ثم أعد تحميل الصفحة.</p>
+    </div>
+  </section>
+
+  <section class="st-main" id="stMain" hidden>
+    <nav class="st-tabs">
+      <button class="st-tab on" data-tab="episodes" type="button">الحلقات</button>
+      <button class="st-tab" data-tab="settings" type="button">إعدادات الموقع</button>
+      <button class="st-tab" data-tab="analytics" type="button">التحليلات</button>
+    </nav>
+
+    <div class="st-panel" id="tab-episodes">
+      <div class="st-toolbar">
+        <input type="search" id="stSearch" placeholder="ابحث في الحلقات…">
+        <button class="st-btn st-btn-primary" type="button" id="stNew">+ حلقة جديدة</button>
+      </div>
+      <div class="st-table-wrap"><table class="st-table" id="stTable">
+        <thead><tr><th></th><th>العنوان</th><th>السلسلة</th><th>التاريخ</th><th>الحالة</th><th>الترتيب</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+      <p class="st-empty" id="stEmpty" hidden>لا توجد حلقات بعد. اضغط «حلقة جديدة».</p>
+    </div>
+
+    <div class="st-panel" id="tab-settings" hidden>
+      <form class="st-form" id="stSettingsForm">
+        <div class="st-grid2">
+          <label class="st-field"><span>اسم العلامة (عربي)</span><input name="name_ar"></label>
+          <label class="st-field"><span>اسم العلامة (إنجليزي)</span><input name="name_en"></label>
+          <label class="st-field"><span>الوصف القصير (عربي)</span><input name="tagline_ar"></label>
+          <label class="st-field"><span>الوصف القصير (إنجليزي)</span><input name="tagline_en"></label>
+          <label class="st-field"><span>البريد للتواصل</span><input name="email" type="email"></label>
+          <label class="st-field"><span>حساب يوتيوب العربي</span><input name="ch_ar"></label>
+          <label class="st-field"><span>حساب يوتيوب الإنجليزي</span><input name="ch_en"></label>
+          <label class="st-field"><span>اللغة الافتراضية</span>
+            <select name="default_language"><option value="ar">العربية</option><option value="en">English</option></select>
+          </label>
+        </div>
+        <button class="st-btn st-btn-primary" type="submit">حفظ الإعدادات</button>
+      </form>
+    </div>
+
+    <div class="st-panel" id="tab-analytics" hidden>
+      <div class="st-card st-an">
+        <h2>التحليلات</h2>
+        <p class="st-sub">أرقام القناة والموقع تظهر في صفحة التحليلات على الموقع بعد ربط مفاتيح يوتيوب وGA4.</p>
+        <a class="st-btn" href="index.html#/studio/analytics">افتح صفحة التحليلات</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="st-editor" id="stEditor" hidden>
+  <div class="st-editor-panel">
+    <div class="st-editor-head">
+      <h2 id="stEditorTitle">حلقة جديدة</h2>
+      <button class="st-ghost" type="button" id="stClose">✕</button>
+    </div>
+    <form id="stForm" class="st-form">
+      <div class="st-grid2">
+        <label class="st-field"><span>العنوان بالعربية</span><input name="title_ar" required></label>
+        <label class="st-field"><span>Title in English</span><input name="title_en"></label>
+        <label class="st-field"><span>الوصف بالعربية</span><textarea name="desc_ar" rows="3"></textarea></label>
+        <label class="st-field"><span>Description in English</span><textarea name="desc_en" rows="3"></textarea></label>
+        <label class="st-field"><span>السلسلة بالعربية</span><input name="series_ar" placeholder="اختراعات"></label>
+        <label class="st-field"><span>Series in English</span><input name="series_en" placeholder="Inventions"></label>
+        <label class="st-field"><span>المدة</span><input name="duration" placeholder="14:20"></label>
+        <label class="st-field"><span>تاريخ النشر</span><input name="published_at" type="date"></label>
+        <label class="st-field"><span>معرّف فيديو يوتيوب (القناة العربية)</span><input name="youtube_ar" placeholder="dQw4w9WgXcQ"></label>
+        <label class="st-field"><span>YouTube video id (English channel)</span><input name="youtube_en" placeholder="dQw4w9WgXcQ"></label>
+        <label class="st-field"><span>الرابط المختصر (slug)</span><input name="slug" placeholder="electricity"></label>
+        <label class="st-field"><span>ترتيب الظهور</span><input name="sort_order" type="number" min="0" step="10"></label>
+      </div>
+      <div class="st-grid3">
+        <label class="st-field"><span>صورة الغلاف (رابط)</span><input name="poster"><input type="file" accept="image/*" data-upload="poster"></label>
+        <label class="st-field"><span>صورة مصغّرة (رابط)</span><input name="thumb"><input type="file" accept="image/*" data-upload="thumb"></label>
+        <label class="st-field"><span>غلاف عريض (رابط)</span><input name="poster_wide"><input type="file" accept="image/*" data-upload="poster_wide"></label>
+      </div>
+      <div class="st-checks">
+        <label><input type="checkbox" name="is_published" checked> منشورة</label>
+        <label><input type="checkbox" name="is_new"> جديدة</label>
+        <label><input type="checkbox" name="featured"> في الواجهة الرئيسية</label>
+      </div>
+      <div class="st-actions">
+        <button class="st-btn st-btn-primary" type="submit" id="stSave">حفظ</button>
+        <button class="st-btn" type="button" id="stCancel">إلغاء</button>
+        <span class="st-err" id="stFormErr" hidden></span>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="st-toast" id="stToast" hidden></div>
+<script src="assets/supabase-config.js"></script>
+<script src="assets/studio.js"></script>
+</body>
+</html>

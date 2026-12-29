@@ -577,7 +577,7 @@
       '<div class="panel"><h3>'+esc(ar?"ملفات تعريف الارتباط":"Cookies")+"</h3><p>"+esc(ar?"اختيارك الحالي: ":"Your current choice: ")+"<strong>"+esc(cookieTxt)+"</strong></p>"+
       '<div class="chips"><button type="button" class="chip" id="resetCookie">'+esc(ar?"أعد السؤال":"Ask me again")+"</button></div></div>"+
       '<div class="panel"><h3>'+esc(ar?"الحساب والاستوديو":"Account and studio")+"</h3><p>"+esc(state.site.email)+"</p>"+
-      '<div class="chips"><a class="chip" href="#/studio">'+esc(t("studio"))+'</a><a class="chip" href="'+mailtoLink(ar?"استفسار — بدايات أنمي":"Question — Bidayat Anime")+'">'+esc(ar?"راسلنا":"Email us")+"</a></div></div>"+
+      '<div class="chips"><a class="chip" href="studio.html">'+esc(t("studio"))+'</a><a class="chip" href="'+mailtoLink(ar?"استفسار — بدايات أنمي":"Question — Bidayat Anime")+'">'+esc(ar?"راسلنا":"Email us")+"</a></div></div>"+
       "</div></div>";
     var cl=document.getElementById("clearList");
     if(cl) cl.addEventListener("click", function(){ store("ba-mylist","[]"); paintList(); viewSettings(); });
@@ -612,20 +612,21 @@
   }
 
   function viewStudio(){
-    var cfg = state.analytics || {};
     var ar = state.lang==="ar";
+    var can = ar ? ["إضافة حلقة جديدة أو تعديل حلقة موجودة","العنوان والوصف بالعربية والإنجليزية","معرّف فيديو يوتيوب لكل قناة","رفع صورة الغلاف من جهازك","النشر أو الإخفاء، وترتيب الظهور","إعدادات الموقع: الاسم والوصف والقنوات والبريد"]
+                 : ["Add a new episode or edit an existing one","Title and description in Arabic and English","A YouTube video id for each channel","Upload the cover from your computer","Publish or hide, and set the order","Site settings: name, tagline, channels and email"];
     app.innerHTML = '<div class="wrap"><div class="studio-wrap">'+
-      "<h1>"+esc(t("studio_h1"))+"</h1><p>"+esc(t("studio_intro"))+"</p>"+
-      '<div class="studio-tabs"><a class="on" href="#/studio">'+esc(ar?"نظرة عامة":"Overview")+'</a><a href="#/studio/analytics">'+esc(ar?"التحليلات":"Analytics")+'</a></div>'+
-      '<div class="studio-box"><h3>'+esc(ar?"إضافة حلقة":"Add an episode")+"</h3><p>"+esc(ar
-        ? "الاستوديو يعمل على app.pagescms.org بحساب bidayatanime@gmail.com. كل حفظ هناك يُحدّث الموقع تلقائيًا."
-        : "The studio runs on app.pagescms.org under bidayatanime@gmail.com. Every save there updates this site by itself.")+"</p>"+
-        '<p><a class="btn btn-primary" href="https://app.pagescms.org/github/bidayatanime/bidayatanime.github.io/main" target="_blank" rel="noopener">'+esc(ar?"افتح الاستوديو":"Open the studio")+"</a></p></div>"+
-      '<div class="studio-box"><h3>'+esc(ar?"الحقول التي تملأها لكل حلقة":"Fields you fill for each episode")+"</h3><ol>"+
-      (ar
-        ? "<li>العنوان بالعربية والعنوان بالإنجليزية</li><li>الوصف بالعربية والإنجليزية</li><li>صورة الغلاف</li><li>معرّف فيديو يوتيوب لكل قناة</li><li>السلسلة والمدة وتاريخ النشر</li><li>هل تظهر كحلقة جديدة؟ وهل تظهر في الواجهة الرئيسية؟</li>"
-        : "<li>Arabic title and English title</li><li>Arabic and English description</li><li>Cover image</li><li>YouTube video id for each channel</li><li>Series, duration, publish date</li><li>Mark as new? Feature on the home page?</li>")+
-      "</ol></div></div></div>";
+      "<h1>"+esc(ar?"استوديو بدايات أنمي":"Bidayat Anime studio")+"</h1>"+
+      "<p>"+esc(ar?"الاستوديو صفحة على الموقع نفسه. تسجّل الدخول بحساب العمل، وتضيف الحلقات وتعدّلها وتنشرها من هناك، والتغيير يظهر على الموقع في نفس اللحظة."
+        :"The studio is its own page on this site. Sign in with the work account, add, edit and publish episodes there, and the change appears on the site straight away.")+"</p>"+
+      '<div class="studio-box"><h3>'+esc(ar?"الدخول":"Sign in")+"</h3>"+
+      '<p>'+esc(ar?"الحساب: ":"Account: ")+"<strong>"+esc(state.site.email)+"</strong></p>"+
+      '<p><a class="btn btn-primary" href="studio.html">'+esc(ar?"افتح الاستوديو":"Open the studio")+"</a></p></div>"+
+      '<div class="studio-box"><h3>'+esc(ar?"ماذا تفعل هناك":"What you do there")+"</h3><ul class=\"teaser-list\">"+
+      can.map(function(x){ return "<li>• "+esc(x)+"</li>"; }).join("")+"</ul></div>"+
+      '<div class="studio-box"><h3>'+esc(ar?"التحليلات":"Analytics")+"</h3><p>"+esc(ar?"أرقام القناة والموقع في صفحة واحدة.":"Channel and site numbers on one page.")+
+      '</p><p><a class="btn btn-secondary" href="#/studio/analytics">'+esc(ar?"افتح التحليلات":"Open analytics")+"</a></p></div>"+
+      "</div></div>";
   }
 
   /* ---------- analytics ---------- */
@@ -905,13 +906,48 @@
     route(); watchMini();
   }
 
-  if(window.__DATA__){ boot(window.__DATA__); }
-  else {
-    Promise.all([
+  function mapEp(r){
+    return {
+      slug:r.slug,
+      title_ar:r.title_ar||"", title_en:r.title_en||"",
+      desc_ar:r.desc_ar||"", desc_en:r.desc_en||"",
+      series_ar:r.series_ar||"", series_en:r.series_en||"",
+      duration:r.duration||"",
+      youtube_ar:r.youtube_ar||"", youtube_en:r.youtube_en||"",
+      poster:r.poster||"", thumb:r.thumb||"", poster_wide:r.poster_wide||"",
+      channels:r.channels&&r.channels.length?r.channels:["ar"],
+      published:r.published_at||"", is_new:!!r.is_new, featured:!!r.featured
+    };
+  }
+  function localData(){
+    return Promise.all([
       fetch("data/site.json").then(function(r){ return r.json(); }),
       fetch("data/episodes.json").then(function(r){ return r.json(); }),
       fetch("data/analytics.json").then(function(r){ return r.ok ? r.json() : {}; }).catch(function(){ return {}; })
-    ]).then(function(res){ boot({site:res[0], episodes:res[1], analytics:res[2]}); })
+    ]).then(function(res){ return {site:res[0], episodes:res[1], analytics:res[2]}; });
+  }
+  function remoteData(cfg){
+    var h={apikey:cfg.anonKey, Authorization:"Bearer "+cfg.anonKey};
+    return Promise.all([
+      fetch(cfg.url+"/rest/v1/site_settings?select=data&id=eq.1",{headers:h}).then(function(r){ return r.json(); }),
+      fetch(cfg.url+"/rest/v1/episodes?select=*&is_published=eq.true&order=sort_order.asc,published_at.desc",{headers:h}).then(function(r){ return r.json(); }),
+      fetch("data/analytics.json").then(function(r){ return r.ok ? r.json() : {}; }).catch(function(){ return {}; })
+    ]).then(function(res){
+      var site=(res[0]&&res[0][0]&&res[0][0].data)||null;
+      var eps=(res[1]||[]).map(mapEp);
+      if(!site || !eps.length) throw new Error("studio data not ready");
+      return {site:site, episodes:{episodes:eps}, analytics:res[2]};
+    });
+  }
+  function loadData(){
+    var cfg=window.SUPABASE_CONFIG||{};
+    if(cfg.url && cfg.anonKey) return remoteData(cfg).catch(function(){ return localData(); });
+    return localData();
+  }
+
+  if(window.__DATA__){ boot(window.__DATA__); }
+  else {
+    loadData().then(boot)
     .catch(function(err){
       app.innerHTML = '<div class="wrap page-head"><h1>Bidayat Anime</h1><p>Could not load site data ('+esc(err.message)+"). Serve the folder over HTTP, or open the standalone preview file.</p></div>";
     });

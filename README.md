@@ -68,3 +68,12 @@ same file, so saving in the studio commits to the repository and the host rebuil
 - `dist/bidayat-anime-preview.html` — one self-contained file (CSS, JS, data and art inlined).
   Opens by double-click, works offline, no server needed.
 - Or serve the folder: `python3 -m http.server 8080` and open http://localhost:8080.
+
+## Studio (content management)
+
+The site is managed from its own studio page: `studio.html`.
+
+- Sign in with the work account (bidayatanime@gmail.com).
+- Episodes and site settings live in Supabase (Postgres). The public site reads them through the Supabase REST API, so a save in the studio appears on the site immediately.
+- One-time setup: create a Supabase project, run `supabase/schema.sql` in its SQL editor, put the Project URL and the anon public key into `assets/supabase-config.js`, create the studio user in Authentication > Users, then run `scripts/migrate-to-supabase.mjs` to copy the existing episodes and settings in.
+- `content/episodes/*.json` and `data/*.json` stay as the offline fallback and as the source for that first migration.
