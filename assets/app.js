@@ -99,6 +99,7 @@
     document.querySelectorAll("[data-i18n-label]").forEach(function(el){ el.setAttribute("aria-label",t(el.getAttribute("data-i18n-label"))); });
     document.querySelectorAll("[data-i18n-placeholder]").forEach(function(el){ el.setAttribute("placeholder",t(el.getAttribute("data-i18n-placeholder"))); });
     var lb=document.getElementById("langLabel"); if(lb) lb.textContent=t("lang_label");
+    document.querySelectorAll("[data-setlang]").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-setlang")===state.lang); });
     document.title = state.lang==="ar" ? "بدايات أنمي — Bidayat Anime" : "Bidayat Anime — anime stories about where things began";
     store("ba-lang", state.lang);
   }
@@ -870,7 +871,12 @@
       var m=document.getElementById("langMenu"); m.hidden=!m.hidden;
     });
     document.addEventListener("click", function(e){ if(!e.target.closest(".lang-wrap")) closeLangMenu(); });
-    document.querySelectorAll("[data-setlang]").forEach(function(b){ b.addEventListener("click", function(){ setLang(b.getAttribute("data-setlang")); }); });
+    document.addEventListener("click", function(ev){
+      var b = ev.target.closest ? ev.target.closest("[data-setlang]") : null;
+      if(!b) return;
+      ev.preventDefault();
+      setLang(b.getAttribute("data-setlang"));
+    });
     document.getElementById("searchResults").addEventListener("click", function(e){ if(e.target.closest(".sr-item")) closeSearch(); });
     var ck=document.getElementById("cookieBar");
     if(ck){

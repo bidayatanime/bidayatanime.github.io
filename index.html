@@ -54,9 +54,17 @@
           <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
           <span id="langLabel">English</span>
         </button>
-        <div class="lang-menu" id="langMenu" hidden>
-          <button type="button" data-setlang="ar">العربية</button>
-          <button type="button" data-setlang="en">English</button>
+        <div class="lang-menu" id="langMenu" hidden role="menu" aria-label="Language">
+          <div class="lang-grid">
+            <button type="button" class="lang-chip" data-setlang="ar" role="menuitem">
+              <span>العربية</span>
+              <span class="flag" aria-hidden="true"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><rect width="30" height="6.6" fill="#ce1126"/><rect y="13.4" width="30" height="6.6" fill="#111"/><circle cx="15" cy="10" r="2.1" fill="#c09300"/></svg></span>
+            </button>
+            <button type="button" class="lang-chip" data-setlang="en" role="menuitem">
+              <span>English</span>
+              <span class="flag" aria-hidden="true"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#012169"/><path d="M0 0l30 20M30 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0l30 20M30 0L0 20" stroke="#c8102e" stroke-width="2"/><path d="M15 0v20M0 10h30" stroke="#fff" stroke-width="6"/><path d="M15 0v20M0 10h30" stroke="#c8102e" stroke-width="3.4"/></svg></span>
+            </button>
+          </div>
         </div>
       </div>
       <a class="btn-pill" href="#/support" data-i18n="menu_premium">احصل على Premium</a>
