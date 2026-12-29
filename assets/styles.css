@@ -384,3 +384,13 @@ html[dir="rtl"] .panel h3{letter-spacing:0;font-size:.9rem}
 @media (max-width:560px){.footer-grid{grid-template-columns:1fr}}
 
 .chip-type.on{background:none;color:var(--accent);border-color:var(--accent);font-weight:700}
+
+/* ---------- add to my list (+) ---------- */
+.card-add{position:absolute;top:8px;inset-inline-end:8px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;z-index:3;cursor:pointer;
+  background:rgba(6,14,11,.66);border:1.5px solid rgba(245,239,225,.55);color:var(--text);opacity:0;transform:translateY(-2px);transition:opacity .18s,background .15s,border-color .15s,transform .18s}
+.card:hover .card-add,.tcard:hover .card-add,.card-add.is-on{opacity:1;transform:none}
+.card-add:hover{background:rgba(255,255,255,.16);border-color:var(--text)}
+.card-add.is-on{background:var(--accent);border-color:var(--accent);color:#161208}
+.card-add .ic{display:grid;place-items:center}
+.btn-round .ic{display:grid;place-items:center}
+@media (hover:none){ .card-add{opacity:1;transform:none} }

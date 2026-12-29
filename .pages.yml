@@ -1,14 +1,10 @@
 # Pages CMS configuration — the studio's dashboard.
 # Sign in at https://app.pagescms.org with the GitHub account that owns this repo.
 media:
-  - name: uploads
-    label: Episode images
-    input: assets/uploads
-    output: assets/uploads
-  - name: posters
-    label: Placeholder art
-    input: assets/posters
-    output: assets/posters
+  name: images
+  label: Images
+  input: assets
+  output: assets
 
 content:
   - name: episodes

@@ -101,13 +101,39 @@
     store("ba-lang", state.lang);
   }
 
+  /* ---------- my list ---------- */
+  var ICON_PLUS='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  var ICON_CHECK='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m5 13 4 4L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function mylistGet(){ try{ return JSON.parse(store("ba-mylist")||"[]"); }catch(e){ return []; } }
+  function inList(slug){ return mylistGet().indexOf(slug)>-1; }
+  function paintList(){
+    document.querySelectorAll("[data-mylist]").forEach(function(el){
+      var on = inList(el.getAttribute("data-mylist"));
+      el.classList.toggle("is-on", on);
+      el.setAttribute("aria-pressed", on?"true":"false");
+      var ic = el.querySelector(".ic"); if(ic) ic.innerHTML = on?ICON_CHECK:ICON_PLUS;
+      var lbl = el.querySelector(".lbl");
+      if(lbl) lbl.textContent = on ? "\u2713 "+t("mylist") : t("mylist_add");
+      el.setAttribute("aria-label", (on?t("mylist"):t("mylist_add")));
+    });
+  }
+  function toggleList(slug){
+    var list = mylistGet(), i = list.indexOf(slug);
+    if(i>-1) list.splice(i,1); else list.push(slug);
+    store("ba-mylist", JSON.stringify(list));
+    paintList();
+  }
+  function addBtnHTML(ep, cls, extra){
+    return '<span class="'+cls+'" role="button" tabindex="0" data-mylist="'+esc(ep.slug)+'" aria-pressed="false" aria-label="'+esc(t("mylist_add"))+'"'+(extra||"")+'><span class="ic">'+ICON_PLUS+'</span></span>';
+  }
+
   /* ---------- components ---------- */
   function cardHTML(ep){
     var badge = ep.is_new ? '<span class="card-badge">'+esc(t("new_badge"))+"</span>" : "";
     return '<a class="card" href="#/episode/'+esc(ep.slug)+'">'+
       '<div class="card-poster"><img src="'+esc(poster(ep))+'" alt="'+esc(txt(ep,"title"))+'" loading="lazy">'+badge+
       '<span class="card-dur">'+esc(ep.duration||"")+'</span>'+
-      '<span class="card-play"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor"/></svg></span></div>'+
+      '<span class="card-play"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor"/></svg></span>'+addBtnHTML(ep,"card-add")+'</div>'+
       '<h3 class="card-title">'+esc(txt(ep,"title"))+"</h3>"+
       '<span class="card-sub">'+esc(txt(ep,"series"))+"</span></a>";
   }
@@ -116,7 +142,7 @@
     var badge = ep.is_new ? '<span class="card-badge">'+esc(t("new_badge"))+"</span>" : "";
     return '<a class="tcard" href="#/episode/'+esc(ep.slug)+'">'+
       '<div class="tcard-thumb"><img src="'+esc(thumb(ep))+'" alt="'+esc(txt(ep,"title"))+'" loading="lazy">'+badge+
-      '<span class="tcard-dur">'+esc(ep.duration||"")+'</span></div>'+
+      '<span class="tcard-dur">'+esc(ep.duration||"")+'</span>'+addBtnHTML(ep,"card-add tcard-add")+'</div>'+
       '<div class="tcard-cat">'+esc(txt(ep,"series"))+"</div>"+
       '<div class="tcard-title">'+esc(txt(ep,"title"))+"</div>"+
       (showSub!==false ? '<div class="tcard-sub">'+esc(ep.duration||"")+'</div>' : "")+"</a>";
@@ -170,8 +196,7 @@
       '<div class="hero-actions"><a class="btn btn-primary" href="#/episode/'+esc(ep.slug)+'">'+
       '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor"/></svg>'+esc(t("watch"))+"</a>"+
       '<a class="btn btn-secondary" href="#/episode/'+esc(ep.slug)+'">'+esc(t("more"))+"</a>"+
-      '<a class="btn-round" href="'+esc(yt)+'" target="_blank" rel="noopener" aria-label="'+esc(t("on_youtube"))+'">'+
-      '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8C22 15.2 22 12 22 12s0-3.2-.4-4.8Z" fill="currentColor"/><path d="M10 15.5v-7l6 3.5-6 3.5Z" fill="var(--bg)"/></svg></a></div>'+
+      addBtnHTML(ep,"btn-round"," data-hero-add=\"1\"")+'</div>'+
       '<div class="hero-strip">'+strip+"</div>"+
       "</div></div>";
   }
@@ -288,17 +313,13 @@
       '<p class="ep-desc">'+esc(txt(ep,"desc"))+"</p>"+
       '<div class="ep-actions"><a class="btn btn-primary" href="'+esc(channelUrl)+'" target="_blank" rel="noopener">'+
       '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8C22 15.2 22 12 22 12s0-3.2-.4-4.8Z" fill="currentColor"/><path d="M10 15.5v-7l6 3.5-6 3.5Z" fill="var(--bg)"/></svg>'+esc(t("on_youtube"))+"</a>"+
-      '<button class="btn btn-secondary" type="button" data-mylist="'+esc(ep.slug)+'">'+esc(t("mylist_add"))+"</button></div>"+
+      '<button class="btn btn-secondary" type="button" data-mylist="'+esc(ep.slug)+'"><span class="ic">'+ICON_PLUS+'</span><span class="lbl">'+esc(t("mylist_add"))+"</span></button></div>"+
       '<div class="tag-row"><span class="tag">'+esc(txt(ep,"series"))+'</span><span class="tag">'+(ep.channels.indexOf("ar")>-1?"العربية":"")+(ep.channels.length>1?" · English":"")+"</span></div>"+
       "</div>"+
       '<aside class="ep-aside"><h3>'+esc(t("up_next"))+'</h3><div class="upnext">'+upNextHTML+"</div></aside></div></div>"+
       (sameSeries.length ? rowHTML(t("related"), sameSeries, "") : "");
     wireRowArrows();
-    var ml=app.querySelector("[data-mylist]");
-    if(ml) ml.addEventListener("click", function(){
-      var list=[]; try{ list=JSON.parse(store("ba-mylist")||"[]"); }catch(e){ list=[]; }
-      if(list.indexOf(ep.slug)<0){ list.push(ep.slug); store("ba-mylist", JSON.stringify(list)); ml.textContent="✓ "+t("mylist"); }
-    });
+    paintList();
   }
 
   function viewSearch(params){
@@ -464,6 +485,7 @@
   function route(){
     var r = parseHash(), p = r.path;
     hideMini();
+    setTimeout(paintList, 0);
     window.scrollTo(0,0);
     if(p==="/"||p==="") viewHome();
     else if(p.indexOf("/episodes")===0) viewEpisodes(r.query);
@@ -539,6 +561,18 @@
       ck.querySelector(".cookie-accept").addEventListener("click", function(){ store("ba-cookie","accepted"); ck.hidden=true; });
       ck.querySelector(".cookie-reject").addEventListener("click", function(){ store("ba-cookie","rejected"); ck.hidden=true; });
     }
+    document.addEventListener("click", function(ev){
+      var el = ev.target.closest ? ev.target.closest("[data-mylist]") : null;
+      if(!el) return;
+      ev.preventDefault(); ev.stopPropagation();
+      toggleList(el.getAttribute("data-mylist"));
+    });
+    document.addEventListener("keydown", function(ev){
+      if(ev.key!=="Enter" && ev.key!==" ") return;
+      var el = ev.target.closest ? ev.target.closest("[data-mylist]") : null;
+      if(!el) return;
+      ev.preventDefault(); toggleList(el.getAttribute("data-mylist"));
+    });
     var mc=document.querySelector(".mini-close"); if(mc) mc.addEventListener("click", hideMini);
     var nb=document.getElementById("newsletterBtn");
     if(nb) nb.addEventListener("click", function(){ location.hash="#/newsletter"; });
