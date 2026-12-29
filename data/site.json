@@ -17,7 +17,6 @@
   },
   "email": "bidayatanime@gmail.com",
   "default_language": "ar",
-  "demo": true,
   "social": {
     "urls": {
       "youtube_ar": "https://www.youtube.com/@bidayatanime",
@@ -27,29 +26,6 @@
       "x": "",
       "facebook": ""
     },
-    "followers": {
-      "youtube": "",
-      "tiktok": "",
-      "instagram": "",
-      "x": "",
-      "facebook": ""
-    }
-  },
-  "support": {
-    "goal": null,
-    "raised": null,
-    "supporters": null,
-    "currency": "USD",
-    "amounts": [
-      5,
-      10,
-      50,
-      100,
-      300,
-      500,
-      1000,
-      1500
-    ],
-    "provider": ""
+    "followers": {}
   }
 }
