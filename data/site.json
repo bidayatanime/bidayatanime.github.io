@@ -1,0 +1,55 @@
+{
+  "brand": {
+    "name_ar": "بدايات أنمي",
+    "name_en": "Bidayat Anime"
+  },
+  "tagline_ar": "حكايات أنمي عن كيف بدأت الأشياء. حلقة جديدة كل يوم.",
+  "tagline_en": "Anime stories about where things began. New episode every day.",
+  "channels": {
+    "ar": {
+      "handle": "@bidayatanime",
+      "url": "https://www.youtube.com/@bidayatanime"
+    },
+    "en": {
+      "handle": "@bidayatanime_en1",
+      "url": "https://www.youtube.com/@bidayatanime_en1"
+    }
+  },
+  "email": "bidayatanime@gmail.com",
+  "default_language": "ar",
+  "demo": true,
+  "social": {
+    "urls": {
+      "youtube_ar": "https://www.youtube.com/@bidayatanime",
+      "youtube_en": "https://www.youtube.com/@bidayatanime_en1",
+      "tiktok": "",
+      "instagram": "",
+      "x": "",
+      "facebook": ""
+    },
+    "followers": {
+      "youtube": "",
+      "tiktok": "",
+      "instagram": "",
+      "x": "",
+      "facebook": ""
+    }
+  },
+  "support": {
+    "goal": null,
+    "raised": null,
+    "supporters": null,
+    "currency": "USD",
+    "amounts": [
+      5,
+      10,
+      50,
+      100,
+      300,
+      500,
+      1000,
+      1500
+    ],
+    "provider": ""
+  }
+}

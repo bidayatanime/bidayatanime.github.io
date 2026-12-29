@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1200" width="800" height="1200">
+<defs>
+  <linearGradient id="bgcamera" x1="0" y1="0" x2="0.3" y2="1">
+    <stop offset="0" stop-color="#1a1030"/><stop offset="1" stop-color="#0a0714"/>
+  </linearGradient>
+  <radialGradient id="glcamera" cx="0.5" cy="0.42" r="0.55">
+    <stop offset="0" stop-color="#7b5bc9" stop-opacity="0.55"/>
+    <stop offset="1" stop-color="#7b5bc9" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="fadecamera" x1="0" y1="0.55" x2="0" y2="1">
+    <stop offset="0" stop-color="#000" stop-opacity="0"/>
+    <stop offset="1" stop-color="#000" stop-opacity="0.72"/>
+  </linearGradient>
+</defs>
+<rect width="800" height="1200" fill="url(#bgcamera)"/>
+<rect width="800" height="1200" fill="url(#glcamera)"/>
+<circle cx="400" cy="470" r="235" fill="none" stroke="#e2c98d" stroke-opacity="0.55" stroke-width="3"/><path d="M635 470 L400 470 L518 674" fill="none" stroke="#f5efe1" stroke-opacity="0.22" stroke-width="2"/><path d="M518 674 L400 470 L283 674" fill="none" stroke="#f5efe1" stroke-opacity="0.22" stroke-width="2"/><path d="M283 674 L400 470 L165 470" fill="none" stroke="#f5efe1" stroke-opacity="0.22" stroke-width="2"/><path d="M165 470 L400 470 L282 266" fill="none" stroke="#f5efe1" stroke-opacity="0.22" stroke-width="2"/><path d="M282 266 L400 470 L517 266" fill="none" stroke="#f5efe1" stroke-opacity="0.22" stroke-width="2"/><path d="M518 266 L400 470 L635 470" fill="none" stroke="#f5efe1" stroke-opacity="0.22" stroke-width="2"/><circle cx="400" cy="470" r="95" fill="#b3e0c9" fill-opacity="0.10" stroke="#b3e0c9" stroke-opacity="0.6" stroke-width="2"/><circle cx="400" cy="470" r="34" fill="#e2c98d" fill-opacity="0.9"/>
+<rect width="800" height="1200" fill="url(#fadecamera)"/>
+<rect x="14" y="14" width="772" height="1172" rx="10" fill="none" stroke="#f5efe1" stroke-opacity="0.10" stroke-width="2"/>
+</svg>

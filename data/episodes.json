@@ -1,0 +1,172 @@
+{
+  "episodes": [
+    {
+      "slug": "electricity",
+      "title_ar": "الكهرباء: من شرارة إلى عالم مضيء",
+      "title_en": "Electricity: From a Spark to a Lit World",
+      "desc_ar": "قبل قرنين كان البرق لغزًا يخيف الناس، وكانت الحياة تتوقف عند غروب الشمس. حلقة عن الضفدع الذي ارتجفت ساقه في مختبر، وعن الشرارة التي أشعلت مدنًا كاملة.",
+      "desc_en": "Two centuries ago lightning was a terror and every day ended at sunset. The story of a frog's leg that twitched in a laboratory, and the spark that lit entire cities.",
+      "series_ar": "اختراعات",
+      "series_en": "Inventions",
+      "duration": "14:20",
+      "published": "2026-12-28",
+      "channels": [
+        "ar"
+      ],
+      "youtube_ar": "",
+      "youtube_en": "",
+      "poster": "assets/posters/electricity.svg",
+      "poster_wide": "assets/posters/electricity-wide.svg",
+      "thumb": "assets/posters/electricity-thumb.svg",
+      "featured": true,
+      "is_new": true
+    },
+    {
+      "slug": "camera",
+      "title_ar": "الكاميرا: كيف تجمّد الزمن",
+      "title_en": "The Camera: How Time Froze",
+      "desc_ar": "قبل أن تلتقط صورة واحدة، كان لا بد أن يتعلم أحدهم كيف يحبس الضوء في صندوق. رحلة من غرفة مظلمة إلى جيبك.",
+      "desc_en": "Before a single photograph existed, someone had to learn how to trap light inside a box. A journey from a dark room to your pocket.",
+      "series_ar": "اختراعات",
+      "series_en": "Inventions",
+      "duration": "11:45",
+      "published": "2026-12-27",
+      "channels": [
+        "ar"
+      ],
+      "youtube_ar": "",
+      "youtube_en": "",
+      "poster": "assets/posters/camera.svg",
+      "poster_wide": "assets/posters/camera-wide.svg",
+      "thumb": "assets/posters/camera-thumb.svg",
+      "featured": false,
+      "is_new": true
+    },
+    {
+      "slug": "first-flight",
+      "title_ar": "أول طيران: حلم أثقل من الهواء",
+      "title_en": "The First Flight: A Dream Heavier Than Air",
+      "desc_ar": "كل الحسابات قالت إن الآلة لن تطير. ثم ركباها رجلان، وارتفعا اثنتي عشرة ثانية غيّرت معنى المسافة.",
+      "desc_en": "Every calculation said the machine would never fly. Then two men climbed aboard and rose for twelve seconds that changed what distance means.",
+      "series_ar": "اختراعات",
+      "series_en": "Inventions",
+      "duration": "13:10",
+      "published": "2026-12-26",
+      "channels": [
+        "ar"
+      ],
+      "youtube_ar": "",
+      "youtube_en": "",
+      "poster": "assets/posters/first-flight.svg",
+      "poster_wide": "assets/posters/first-flight-wide.svg",
+      "thumb": "assets/posters/first-flight-thumb.svg",
+      "featured": false,
+      "is_new": true
+    },
+    {
+      "slug": "gold",
+      "title_ar": "الذهب: أول معدن أسر القلوب",
+      "title_en": "Gold: The First Metal That Captured Hearts",
+      "desc_ar": "لم يكن الذهب أنفع المعادن، لكنه أقدم ما صنع الحضارات وأسقطها. كيف صار حجرًا لامعًا سببًا لكل هذا؟",
+      "desc_en": "Gold was never the most useful metal, yet it built and broke the oldest civilisations. How did a shiny stone come to mean so much?",
+      "series_ar": "كنوز الأرض",
+      "series_en": "Treasures of the Earth",
+      "duration": "12:05",
+      "published": "2026-12-25",
+      "channels": [
+        "ar"
+      ],
+      "youtube_ar": "",
+      "youtube_en": "",
+      "poster": "assets/posters/gold.svg",
+      "poster_wide": "assets/posters/gold-wide.svg",
+      "thumb": "assets/posters/gold-thumb.svg",
+      "featured": false,
+      "is_new": false
+    },
+    {
+      "slug": "oil",
+      "title_ar": "النفط: من سائل أسود إلى عالم جديد",
+      "title_en": "Oil: From Black Liquid to a New World",
+      "desc_ar": "كان الناس يلعنون السائل الذي يفسد آبارهم. ثم صار أغلى سائل على الأرض، وغيّر شكل المدن والطرق والحروب.",
+      "desc_en": "People once cursed the black liquid that ruined their wells. Then it became the most valuable fluid on earth, and reshaped cities, roads and wars.",
+      "series_ar": "كنوز الأرض",
+      "series_en": "Treasures of the Earth",
+      "duration": "15:30",
+      "published": "2026-12-24",
+      "channels": [
+        "ar"
+      ],
+      "youtube_ar": "",
+      "youtube_en": "",
+      "poster": "assets/posters/oil.svg",
+      "poster_wide": "assets/posters/oil-wide.svg",
+      "thumb": "assets/posters/oil-thumb.svg",
+      "featured": false,
+      "is_new": false
+    },
+    {
+      "slug": "rome",
+      "title_ar": "روما: مدينة بدأت من سبعة تلال",
+      "title_en": "Rome: A City That Began on Seven Hills",
+      "desc_ar": "قبل الإمبراطورية كان سبع قرى متشاجرة على تلال فوق مستنقع. كيف صارت مركز العالم القديم؟",
+      "desc_en": "Before the empire there were seven quarrelling villages on hills above a swamp. How did they become the centre of the ancient world?",
+      "series_ar": "حضارات",
+      "series_en": "Civilizations",
+      "duration": "16:40",
+      "published": "2026-12-22",
+      "channels": [
+        "ar"
+      ],
+      "youtube_ar": "",
+      "youtube_en": "",
+      "poster": "assets/posters/rome.svg",
+      "poster_wide": "assets/posters/rome-wide.svg",
+      "thumb": "assets/posters/rome-thumb.svg",
+      "featured": false,
+      "is_new": false
+    },
+    {
+      "slug": "universe",
+      "title_ar": "الكون: أول لحظة",
+      "title_en": "The Universe: The First Moment",
+      "desc_ar": "كل ما تراه، وكل ما لم تره بعد، كان في نقطة أصغر من رأس دبوس. هذه قصة أول ثانية.",
+      "desc_en": "Everything you can see, and everything you cannot yet, once fit in a point smaller than a pinhead. This is the story of the first second.",
+      "series_ar": "البدايات الكبرى",
+      "series_en": "First Beginnings",
+      "duration": "18:15",
+      "published": "2026-12-20",
+      "channels": [
+        "ar"
+      ],
+      "youtube_ar": "",
+      "youtube_en": "",
+      "poster": "assets/posters/universe.svg",
+      "poster_wide": "assets/posters/universe-wide.svg",
+      "thumb": "assets/posters/universe-thumb.svg",
+      "featured": false,
+      "is_new": false
+    },
+    {
+      "slug": "first-humans",
+      "title_ar": "أول البشر",
+      "title_en": "The First Humans",
+      "desc_ar": "قبل المدن وقبل الكتابة، كان أول ما فعله الإنسان أنه مشى. حكاية الخطوة التي بدأت كل شيء.",
+      "desc_en": "Before cities and before writing, the first thing humans did was walk. The story of the step that started everything.",
+      "series_ar": "البدايات الكبرى",
+      "series_en": "First Beginnings",
+      "duration": "17:00",
+      "published": "2026-12-18",
+      "channels": [
+        "ar"
+      ],
+      "youtube_ar": "",
+      "youtube_en": "",
+      "poster": "assets/posters/first-humans.svg",
+      "poster_wide": "assets/posters/first-humans-wide.svg",
+      "thumb": "assets/posters/first-humans-thumb.svg",
+      "featured": false,
+      "is_new": false
+    }
+  ]
+}

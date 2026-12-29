@@ -1,0 +1,34 @@
+/* ==========================================================================
+   THEME — the only file to touch when the brand colours or logo change.
+   Replace the values below with Youssef's palette. Nothing else in the site
+   hardcodes a colour: every rule reads these variables.
+   ========================================================================== */
+:root{
+  /* surfaces */
+  --bg:#0b1813;            /* page background */
+  --bg-2:#0e1e17;          /* footer, secondary bands */
+  --surface:#13261e;       /* cards, panels */
+  --surface-2:#173026;     /* inputs, chips, poster placeholders */
+  --line:rgba(245,239,225,.12);
+
+  /* text */
+  --text:#f5efe1;          /* primary text */
+  --text-soft:#d8d2c4;     /* body copy */
+  --muted:#a9b6ad;         /* secondary text */
+
+  /* brand accents */
+  --brand:#1d8a66;         /* primary brand colour (logo, marks) */
+  --brand-light:#b3e0c9;   /* light tint of the brand colour */
+  --accent:#e2c98d;        /* gold accent: labels, badges, CTA text */
+  --accent-soft:#f0dfb2;   /* filled CTA background */
+
+  /* shape */
+  --radius:12px;
+  --radius-sm:8px;
+  --wrap:1360px;
+  --header-h:68px;
+
+  /* type */
+  --font:"Inter Tight",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-ar:"Noto Sans Arabic","Segoe UI",Tahoma,"Geeza Pro",system-ui,sans-serif;
+}

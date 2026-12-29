@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+<defs>
+  <linearGradient id="tbgoil" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1414"/><stop offset="1" stop-color="#050a09"/></linearGradient>
+  <radialGradient id="tgloil" cx="0.55" cy="0.5" r="0.65"><stop offset="0" stop-color="#2f8f74" stop-opacity="0.5"/><stop offset="1" stop-color="#2f8f74" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="800" height="450" fill="url(#tbgoil)"/><rect width="800" height="450" fill="url(#tgloil)"/>
+<g transform="translate(440,215) scale(0.34) translate(-400,-500)"><path d="M400 230 C 520 400, 590 520, 590 640 a190 190 0 0 1 -380 0 C 210 520, 280 400, 400 230 Z" fill="#0a1410" fill-opacity="0.75" stroke="#b3e0c9" stroke-opacity="0.45" stroke-width="2.5"/><path d="M300 760 L400 470 L500 760 Z" fill="none" stroke="#e2c98d" stroke-opacity="0.65" stroke-width="3"/><path d="M300 760 H500" stroke="#e2c98d" stroke-opacity="0.65" stroke-width="3"/><circle cx="330" cy="860" r="6.0" fill="#b3e0c9" fill-opacity="0.35"/><circle cx="360" cy="878" r="5.4" fill="#b3e0c9" fill-opacity="0.35"/><circle cx="390" cy="896" r="4.8" fill="#b3e0c9" fill-opacity="0.35"/><circle cx="420" cy="860" r="4.2" fill="#b3e0c9" fill-opacity="0.35"/><circle cx="450" cy="878" r="3.6" fill="#b3e0c9" fill-opacity="0.35"/><circle cx="480" cy="896" r="3.0" fill="#b3e0c9" fill-opacity="0.35"/></g>
+</svg>

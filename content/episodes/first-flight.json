@@ -1,0 +1,16 @@
+{
+  "slug": "first-flight",
+  "title_ar": "أول طيران: حلم أثقل من الهواء",
+  "title_en": "The First Flight: A Dream Heavier Than Air",
+  "desc_ar": "كل الحسابات قالت إن الآلة لن تطير. ثم ركباها رجلان، وارتفعا اثنتي عشرة ثانية غيّرت معنى المسافة.",
+  "desc_en": "Every calculation said the machine would never fly. Then two men climbed aboard and rose for twelve seconds that changed what distance means.",
+  "series_ar": "اختراعات",
+  "series_en": "Inventions",
+  "duration": "13:10",
+  "published": "2026-12-26",
+  "youtube_ar": "",
+  "youtube_en": "",
+  "thumb": "assets/posters/first-flight-thumb.svg",
+  "featured": false,
+  "is_new": true
+}

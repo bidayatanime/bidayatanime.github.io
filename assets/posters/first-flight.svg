@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1200" width="800" height="1200">
+<defs>
+  <linearGradient id="bgfirstflight" x1="0" y1="0" x2="0.3" y2="1">
+    <stop offset="0" stop-color="#0d2233"/><stop offset="1" stop-color="#06121a"/>
+  </linearGradient>
+  <radialGradient id="glfirstflight" cx="0.5" cy="0.42" r="0.55">
+    <stop offset="0" stop-color="#4aa8b8" stop-opacity="0.55"/>
+    <stop offset="1" stop-color="#4aa8b8" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="fadefirstflight" x1="0" y1="0.55" x2="0" y2="1">
+    <stop offset="0" stop-color="#000" stop-opacity="0"/>
+    <stop offset="1" stop-color="#000" stop-opacity="0.72"/>
+  </linearGradient>
+</defs>
+<rect width="800" height="1200" fill="url(#bgfirstflight)"/>
+<rect width="800" height="1200" fill="url(#glfirstflight)"/>
+<path d="M0 700 H800" stroke="#b3e0c9" stroke-opacity="0.35" stroke-width="2"/><path d="M120 300 q280 -150 560 -30" fill="none" stroke="#f5efe1" stroke-opacity="0.50" stroke-width="4.0" stroke-linecap="round"/><path d="M120 380 q280 -150 560 -30" fill="none" stroke="#f5efe1" stroke-opacity="0.38" stroke-width="3.4" stroke-linecap="round"/><path d="M120 460 q280 -150 560 -30" fill="none" stroke="#f5efe1" stroke-opacity="0.26" stroke-width="2.8" stroke-linecap="round"/><path d="M470 300 l60 -60 l10 70" fill="none" stroke="#e2c98d" stroke-width="3" stroke-linecap="round"/><circle cx="120" cy="760" r="3" fill="#e2c98d" fill-opacity="0.5"/><circle cx="260" cy="780" r="3" fill="#e2c98d" fill-opacity="0.5"/><circle cx="400" cy="800" r="3" fill="#e2c98d" fill-opacity="0.5"/><circle cx="540" cy="820" r="3" fill="#e2c98d" fill-opacity="0.5"/><circle cx="680" cy="840" r="3" fill="#e2c98d" fill-opacity="0.5"/>
+<rect width="800" height="1200" fill="url(#fadefirstflight)"/>
+<rect x="14" y="14" width="772" height="1172" rx="10" fill="none" stroke="#f5efe1" stroke-opacity="0.10" stroke-width="2"/>
+</svg>
