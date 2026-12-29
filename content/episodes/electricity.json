@@ -9,6 +9,6 @@
   "duration": "14:20",
   "published": "2026-12-28",
   "thumb": "assets/posters/electricity-thumb.svg",
-  "featured": false,
+  "featured": true,
   "is_new": true
 }
