@@ -394,3 +394,20 @@ html[dir="rtl"] .panel h3{letter-spacing:0;font-size:.9rem}
 .card-add .ic{display:grid;place-items:center}
 .btn-round .ic{display:grid;place-items:center}
 @media (hover:none){ .card-add{opacity:1;transform:none} }
+
+/* ---------- header: pill + avatar (reference layout) ---------- */
+.header-actions{display:flex;align-items:center;gap:6px}
+.btn-pill{border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:8px 18px;font-size:.9rem;font-weight:600;line-height:1;white-space:nowrap;transition:background .15s,color .15s}
+.btn-pill:hover{background:var(--accent);color:#161208}
+.avatar-wrap{position:relative}
+.avatar-btn{display:flex;align-items:center;gap:3px;padding:0;background:none;border:0;color:var(--muted)}
+.avatar-btn:hover{color:var(--text)}
+.avatar-dot{width:32px;height:32px;border-radius:50%;border:1.5px solid rgba(245,239,225,.4);display:grid;place-items:center;transition:border-color .15s,background .15s}
+.avatar-btn:hover .avatar-dot{border-color:var(--text);background:rgba(255,255,255,.06)}
+.avatar-btn .chev{opacity:.75;transition:transform .15s}
+.avatar-btn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.avatar-menu{position:absolute;top:calc(100% + 12px);inset-inline-end:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px;min-width:190px;box-shadow:0 18px 40px rgba(0,0,0,.5);z-index:80}
+.avatar-menu[hidden]{display:none}
+.avatar-menu a{display:block;padding:9px 12px;border-radius:8px;font-size:.9rem;color:var(--text-soft)}
+.avatar-menu a:hover{background:rgba(255,255,255,.07);color:var(--text)}
+@media (max-width:760px){ .btn-pill{display:none} }

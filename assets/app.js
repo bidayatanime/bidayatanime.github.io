@@ -548,6 +548,12 @@
     document.getElementById("searchInput").addEventListener("input", function(e){ renderSearch(e.target.value); });
     document.getElementById("searchOverlay").addEventListener("click", function(e){ if(e.target.id==="searchOverlay") closeSearch(); });
     document.addEventListener("keydown", function(e){ if(e.key==="Escape"){ closeSearch(); closeLangMenu(); } });
+    var av=document.getElementById("avatarBtn"), avm=document.getElementById("avatarMenu");
+    if(av&&avm){
+      av.addEventListener("click", function(e){ e.stopPropagation(); avm.hidden=!avm.hidden; av.setAttribute("aria-expanded", avm.hidden?"false":"true"); });
+      avm.addEventListener("click", function(){ avm.hidden=true; av.setAttribute("aria-expanded","false"); });
+      document.addEventListener("click", function(e){ if(!avm.hidden && !avm.contains(e.target) && e.target!==av){ avm.hidden=true; av.setAttribute("aria-expanded","false"); } });
+    }
     document.getElementById("langBtn").addEventListener("click", function(e){
       e.stopPropagation();
       var m=document.getElementById("langMenu"); m.hidden=!m.hidden;

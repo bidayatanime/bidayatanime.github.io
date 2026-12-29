@@ -43,10 +43,20 @@
           <button type="button" data-setlang="en">English</button>
         </div>
       </div>
-      <a class="btn-cta" href="#/studio" data-i18n="studio">الاستوديو</a>
-      <a class="icon-btn" href="#/studio" aria-label="Account" data-i18n-label="account">
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-      </a>
+      <a class="btn-pill" href="#/support" data-i18n="nav_support">ادعمنا</a>
+      <div class="avatar-wrap">
+        <button class="avatar-btn" id="avatarBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Account" data-i18n-label="account">
+          <span class="avatar-dot">
+            <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </span>
+          <svg class="chev" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="avatar-menu" id="avatarMenu" hidden>
+          <a href="#/mylist" data-i18n="mylist">قائمتي</a>
+          <a href="#/studio" data-i18n="studio">الاستوديو</a>
+          <a href="#/about" data-i18n="nav_about">عن القناة</a>
+        </div>
+      </div>
     </div>
   </div>
 </header>
