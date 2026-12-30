@@ -12,7 +12,7 @@
       watch:"شاهد الحلقة", more:"تفاصيل الحلقة", mylist_add:"أضف إلى قائمتي", mylist:"قائمتي",
       new_badge:"حلقة جديدة", see_all:"شاهد الكل",
       row_new:"جديد", row_all:"أحدث الحلقات", top10:"أفضل 10 حلقات",
-      hero_tag:"حلقة جديدة كل يوم، مجانًا على يوتيوب.",
+      hero_tag:"حلقات جديدة، مجانًا على يوتيوب.",
       lang_label:"English",
       ep_title:"كل الحلقات", ep_intro:"كل حلقة في مكان واحد، الأحدث أولًا: حكايات أنمي عن كيف بدأت الأشياء.",
       filter_all:"الكل", filter_new:"جديد هذا الأسبوع", filter_ar:"بالعربية", filter_en:"بالإنجليزية",
@@ -25,7 +25,7 @@
       no_video:"شاهد الحلقة كاملة على يوتيوب — اضغط لتفتح القناة.",
       mylist_title:"قائمتي", mylist_intro:"الحلقات التي أضفتها على هذا الجهاز.", mylist_empty:"قائمتك فارغة. اضغط «أضف إلى قائمتي» في أي حلقة.",
       about_h1:"حكايات أنمي عن كيف بدأت الأشياء",
-      footer_blurb:"حكايات أنمي سينمائية عن كيف بدأت الأشياء: من أول شرارة كهرباء إلى أول طيران. حلقة جديدة كل يوم، مجانًا على يوتيوب.",
+      footer_blurb:"حكايات أنمي سينمائية عن كيف بدأت الأشياء: من أول شرارة كهرباء إلى أول طيران. حلقات جديدة، مجانًا على يوتيوب.",
       footer_explore:"استكشف", footer_channels:"القنوات", footer_about:"الموقع", footer_legal:"قانوني",
       footer_contact:"تواصل معنا", ch_ar:"القناة العربية", ch_en:"English channel",
       footer_rights:"© 2026 بدايات أنمي. كل الحقوق محفوظة.",
@@ -48,7 +48,7 @@
       watch:"Watch episode", more:"Episode details", mylist_add:"Add to my list", mylist:"My list",
       new_badge:"New episode", see_all:"See all",
       row_new:"New", row_all:"Latest episodes", top10:"Top 10 episodes",
-      hero_tag:"A new episode every day, free on YouTube.",
+      hero_tag:"New episodes, free on YouTube.",
       lang_label:"العربية",
       ep_title:"All episodes", ep_intro:"Every episode in one place, newest first: anime stories about where things began.",
       filter_all:"All", filter_new:"New this week", filter_ar:"Arabic", filter_en:"English",
@@ -61,7 +61,7 @@
       no_video:"Watch the full episode on YouTube — tap to open the channel.",
       mylist_title:"My list", mylist_intro:"Episodes you added on this device.", mylist_empty:"Your list is empty. Tap “Add to my list” on any episode.",
       about_h1:"Anime stories about where things began",
-      footer_blurb:"Cinematic anime stories about how things began: from the first spark of electricity to the first flight. A new episode every day, free on YouTube.",
+      footer_blurb:"Cinematic anime stories about how things began: from the first spark of electricity to the first flight. New episodes, free on YouTube.",
       footer_explore:"Explore", footer_channels:"Channels", footer_about:"Site", footer_legal:"Legal",
       footer_contact:"Contact", ch_ar:"Arabic channel", ch_en:"English channel",
       footer_rights:"© 2026 Bidayat Anime. All rights reserved.",
@@ -265,7 +265,7 @@
     html += top10HTML(eps.slice(0,10));
     html += '<section class="row-section"><div class="wrap"><div class="teaser">'+
       "<div><h2>"+esc(t("hero_tag"))+"</h2><p>"+esc(t("footer_blurb"))+"</p>"+
-      '<ul class="teaser-list"><li>• '+esc(state.lang==="ar"?"حلقة جديدة كل يوم":"A new episode every day")+"</li>"+
+      '<ul class="teaser-list"><li>• '+esc(state.lang==="ar"?"حلقات جديدة":"New episodes")+"</li>"+
       "<li>• "+esc(state.lang==="ar"?"بالعربية والإنجليزية":"In Arabic and English")+"</li>"+
       "<li>• "+esc(state.lang==="ar"?"مجانًا على يوتيوب":"Free on YouTube")+"</li>"+
       "<li>• "+esc(state.lang==="ar"?"بدون حساب":"No account needed")+"</li></ul>"+
@@ -591,7 +591,7 @@
     var faq = ar ? [
       ["كيف أشاهد الحلقات؟","كل حلقة تُشاهد من صفحتها داخل الموقع، أو مباشرة من قناتنا على يوتيوب. المشاهدة مجانية ولا تحتاج حسابًا."],
       ["هل توجد ترجمة؟","كل حلقة تُنشر بنسختين: عربية على القناة العربية وإنجليزية على القناة الإنجليزية. زر «شاهد على يوتيوب» يفتح نسخة لغتك الحالية."],
-      ["كم تنزل حلقة جديدة؟","حلقة جديدة كل يوم. تظهر أحدث الحلقات أولًا في صفحة الحلقات وفي الصفحة الرئيسية."],
+      ["متى تصدر الحلقة الجديدة؟","نجهّز كل مجموعة من الحلقات كاملة قبل أن تصدر، ثم تنزل معًا. تظهر أحدث الحلقات أولًا في صفحة الحلقات وفي الصفحة الرئيسية."],
       ["لماذا لا يعمل الفيديو داخل الصفحة؟","إذا كانت الحلقة لم تُربط بفيديو يوتيوب بعد، يظهر غلاف الحلقة وزر يوتيوب بدلًا من المشغّل. اضغط «شاهد على يوتيوب» لمشاهدة ما هو متاح على القناة."],
       ["كيف أضيف حلقة إلى قائمتي؟","اضغط علامة + على الحلقة أو زر «أضف إلى قائمتي» في صفحتها. القائمة تُحفظ على جهازك، وتجدها في «قائمتي» أو من قائمة الحساب."],
       ["كيف أدعم القناة؟","صفحة «ادعمنا» تشرح الطرق المتاحة الآن: المشاهدة والمشاركة، وSuper Thanks على يوتيوب، ورعاية حلقة عبر البريد."],
@@ -599,7 +599,7 @@
     ] : [
       ["How do I watch the episodes?","Every episode plays from its own page on this site, or directly on our YouTube channels. Watching is free and needs no account."],
       ["Are there subtitles?","Each episode is published twice: Arabic on the Arabic channel and English on the English channel. “Watch on YouTube” opens the version for the language you are using."],
-      ["How often is a new episode out?","A new episode every day. The newest episodes appear first on the episodes page and on the home page."],
+      ["When does a new episode come out?","We finish each set of episodes completely before they go out, then they publish together. The newest episodes appear first on the episodes page and on the home page."],
       ["Why does the video not play inside the page?","If an episode has not been linked to a YouTube video yet, its cover and a YouTube button appear instead of the player. Use “Watch on YouTube” for what is already on the channel."],
       ["How do I add an episode to my list?","Tap the + on the episode, or “Add to my list” on its page. The list is stored on your device and appears under “My list” and in the account menu."],
       ["How can I support the channel?","The support page explains what is available now: watching and sharing, Super Thanks on YouTube, and sponsoring an episode by email."],
